@@ -31,37 +31,54 @@ public class Puzzle1{
                 freqID.put(id, freqID.get(id) + 1);
             }
         }
-        
-        int curVal = 0;
-        int curKey = 0;
-        for (Map.Entry<String, Integer> entry : freqID.entrySet()){
-            if (curVal == 0){
-                curVal = entry.getValue();
-                curKey = Integer.parseInt(entry.getKey());
-            }
-            else{
-               if (curVal > entry.getValue()){
-                continue;
-               } 
-               else if (curVal == entry.getValue()){
-                if (Integer.parseInt(entry.getKey()) > curKey){
+        int num1 = 0;
+        int num2 = 0;
+        int num3 = 0;
+        int u = 0;
+        while(u != 3){
+            u++;
+            int curVal = 0;
+            int curKey = 0;
+            for (Map.Entry<String, Integer> entry : freqID.entrySet()){
+                if (curVal == 0){
+                    curVal = entry.getValue();
                     curKey = Integer.parseInt(entry.getKey());
                 }
                 else{
+                if (curVal > entry.getValue()){
                     continue;
+                } 
+                else if (curVal == entry.getValue()){
+                    if (Integer.parseInt(entry.getKey()) > curKey){
+                        curKey = Integer.parseInt(entry.getKey());
+                    }
+                    else{
+                        continue;
+                    }
                 }
-               }
-               else{
-                curVal = entry.getValue();
-               }
+                else{
+                    curVal = entry.getValue();
+                    curKey = Integer.parseInt(entry.getKey());
+                }
+
+                }
 
             }
-
-
-
+            if (u == 1){
+                num1 = curKey;
+                freqID.remove(String.valueOf(curKey));
+            }
+            else if (u == 2){
+                num2 = curKey;
+                freqID.remove(String.valueOf(curKey));
+            }
+            else{
+                num3 = curKey;
+                freqID.remove(String.valueOf(curKey));
+            }
         }
-        System.out.println(curKey);
-        System.out.println(curVal);
+        
+        System.out.println(num1 * num2 * num3);
     }
 
 }
