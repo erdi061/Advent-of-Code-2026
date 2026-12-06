@@ -1,3 +1,4 @@
+package Part1;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -12,7 +13,7 @@ public class Puzzle1{
         List<String> ids = new ArrayList<>();
         
         System.out.println(System.getProperty("user.dir"));
-        try (BufferedReader br = new BufferedReader(new FileReader("Day1/input.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("Day1/Part1/input.txt"))) {
             String line;
             while ((line = br.readLine()) != null) {
                 ids.add(line);
